@@ -1,0 +1,65 @@
+================================================================================
+DATA MONITOR FOR WINDOWS 11 — INSTALLATION & QUICK START GUIDE (RUST BUILD)
+================================================================================
+Version:      0.1.0
+Author:       Avesh Pathak (https://avesh.tech)
+Source:       https://github.com/avesh-pathak/datamonitor
+License:      MIT
+Requirements: Windows 11 (64-bit), WebView2 Runtime (preinstalled on Windows 11),
+              an active network adapter. No Node.js, no PowerShell required.
+
+--------------------------------------------------------------------------------
+OPTION 1: SINGLE EXECUTABLE (RECOMMENDED)
+--------------------------------------------------------------------------------
+1. Build or download the executable:
+   File: data-monitor.exe   (single native binary, no installer needed)
+
+2. Run it:
+   - Double-click data-monitor.exe.
+   - The speedometer readout anchors itself into your Windows 11 taskbar.
+   - Click the taskbar readout at any time to open the full Analytics Dashboard.
+   - Hover the readout for today's total and top apps.
+   - Right-click the system tray icon to switch theme, pause, or quit.
+   - Ctrl+Alt+D opens the dashboard from anywhere.
+
+--------------------------------------------------------------------------------
+OPTION 2: RUN FROM SOURCE (DEVELOPERS)
+--------------------------------------------------------------------------------
+1. Clone the repository:
+   git clone https://github.com/avesh-pathak/datamonitor.git
+   cd datamonitor\rust
+
+2. Build and run:
+   cargo build --release
+   .\target\release\data-monitor.exe
+
+   Requires Rust 1.88 or newer (rustup update stable).
+
+3. Landing page server (optional):
+   .\target\release\data-monitor-web.exe --port 3000
+   then open http://localhost:3000
+
+--------------------------------------------------------------------------------
+HOW TO START AUTOMATICALLY AT WINDOWS LOGIN
+--------------------------------------------------------------------------------
+   - Press Win + R, type 'shell:startup' and press Enter.
+   - Right-click and choose "New -> Shortcut".
+   - Set Target to: "C:\path\to\data-monitor.exe"
+   - Click Finish.
+
+--------------------------------------------------------------------------------
+PRIVACY & SYSTEM FOOTPRINT
+--------------------------------------------------------------------------------
+- Telemetry:           ZERO. No analytics, no crash reports, no network calls.
+- Admin rights:        NOT required. Runs in standard user space.
+- Configuration file:  %APPDATA%\taskbar-data-monitor\settings.json
+                       (same file the Electron build used — settings carry over)
+- Uninstallation:      Quit from the tray, delete the shortcut and the .exe.
+                       Nothing is written to the registry.
+
+--------------------------------------------------------------------------------
+NEED HELP OR WANT TO CONTRIBUTE?
+--------------------------------------------------------------------------------
+GitHub Repository:   https://github.com/avesh-pathak/datamonitor
+Portfolio / Contact: https://avesh.tech
+================================================================================

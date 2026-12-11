@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Monitor — network speed &amp; per-app data usage for Windows 11</title>
+<meta name="description" content="A local-only Windows 11 network monitor. Live speed in your taskbar, plus per-app data usage, daily history and a monthly forecast. No account, no telemetry.">
+<meta name="application-name" content="Data Monitor">
+<meta name="generator" content="data-monitor-web (Rust)">
+<meta name="keywords" content="Windows 11 network monitor, taskbar network speed, per-app data usage Windows, data usage monitor, network speed widget, local-only network monitor, Windows data usage dashboard, Rust taskbar widget, upload download speed taskbar, monthly data cap tracker, hourly network usage heatmap, no telemetry network monitor">
+<meta name="author" content="Avesh Pathak">
+<meta name="creator" content="Avesh Pathak">
+<meta name="publisher" content="Avesh Pathak">
+<meta name="category" content="technology">
+<meta name="classification" content="Network monitoring software">
+<meta name="referrer" content="origin-when-cross-origin">
+<link rel="canonical" href="https://data-monitor.avesh.tech/">
+<meta name="robots" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://data-monitor.avesh.tech/">
+<meta property="og:site_name" content="Data Monitor">
+<meta property="og:title" content="Data Monitor — network speed &amp; per-app data usage for Windows 11">
+<meta property="og:description" content="A local-only Windows 11 network monitor. Live speed in your taskbar, plus per-app data usage, daily history and a monthly forecast. No account, no telemetry.">
+<meta property="og:image" content="https://data-monitor.avesh.tech/opengraph-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data Monitor — live network speed and per-app data usage in the Windows 11 taskbar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data Monitor — network speed &amp; per-app data usage for Windows 11">
+<meta name="twitter:description" content="A local-only Windows 11 network monitor. Live speed in your taskbar, plus per-app data usage, daily history and a monthly forecast. No account, no telemetry.">
+<meta name="twitter:image" content="https://data-monitor.avesh.tech/opengraph-image.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+<meta name="color-scheme" content="light dark">
+<meta name="msapplication-TileColor" content="#2888ed">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://data-monitor.avesh.tech/#website","url":"https://data-monitor.avesh.tech","name":"Data Monitor","description":"A local-only Windows 11 network monitor. Live speed in your taskbar, plus per-app data usage, daily history and a monthly forecast. No account, no telemetry.","inLanguage":"en","publisher":{"@id":"https://data-monitor.avesh.tech/#person"}},{"@type":"Person","@id":"https://data-monitor.avesh.tech/#person","name":"Avesh Pathak","url":"https://avesh.tech","sameAs":["https://www.linkedin.com/in/avesh-pathak"]},{"@type":"WebPage","@id":"https://data-monitor.avesh.tech/#webpage","url":"https://data-monitor.avesh.tech","name":"Data Monitor — network speed & per-app data usage for Windows 11","description":"A local-only Windows 11 network monitor. Live speed in your taskbar, plus per-app data usage, daily history and a monthly forecast. No account, no telemetry.","isPartOf":{"@id":"https://data-monitor.avesh.tech/#website"},"about":{"@id":"https://data-monitor.avesh.tech/#app"},"primaryImageOfPage":"https://data-monitor.avesh.tech/screenshots/dashboard-dark.png","inLanguage":"en","dateModified":"2026-11-08"},{"@type":"SoftwareApplication","@id":"https://data-monitor.avesh.tech/#app","name":"Data Monitor","alternateName":"Taskbar Data Monitor","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Network monitoring","operatingSystem":"Windows 11","softwareVersion":"0.1","description":"Data Monitor is a local-only network monitor for Windows 11. It pins live download and upload speed into the taskbar and opens a dashboard that shows where the data went: daily usage, a per-app ranking, a weekday × hour heatmap, a month-end forecast and an optional monthly cap.","url":"https://data-monitor.avesh.tech","downloadUrl":"https://data-monitor.avesh.tech/#install","screenshot":["https://data-monitor.avesh.tech/screenshots/dashboard-dark.png","https://data-monitor.avesh.tech/screenshots/dashboard-light.png","https://data-monitor.avesh.tech/screenshots/app-drilldown-dark.png"],"featureList":["Live download and upload speed in the Windows 11 taskbar","Per-app data usage ranked by bytes","Daily usage history with four ranges","Weekday by hour usage heatmap","Month-end usage forecast and optional monthly cap","Dark and light themes","Local-only operation with no account, sync or telemetry"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"author":{"@id":"https://data-monitor.avesh.tech/#person"},"publisher":{"@id":"https://data-monitor.avesh.tech/#person"},"isAccessibleForFree":true,"inLanguage":"en"},{"@type":"FAQPage","@id":"https://data-monitor.avesh.tech/#faq","mainEntity":[{"@type":"Question","name":"Is anything sent off my machine?","acceptedAnswer":{"@type":"Answer","text":"No. Data Monitor makes no network calls of any kind: no account, no sync, no analytics and no crash reporting. It reads adapter counters and Windows' own usage store, and writes one settings file under %APPDATA%\\taskbar-data-monitor."}},{"@type":"Question","name":"The readout isn't visible. What happened?","acceptedAnswer":{"@type":"Answer","text":"Your taskbar is probably auto-hiding, or a fullscreen app owns the display. The widget deliberately hides with the bar rather than floating over your work. Move the mouse to the bottom edge, or leave the fullscreen app, and it comes back."}},{"@type":"Question","name":"Why don't the numbers match Settings → Data usage exactly?","acceptedAnswer":{"@type":"Answer","text":"They measure different layers. The dashboard total comes from the adapter's byte counter; Settings shows Windows' own estimate. Agreement within a few percent is expected. The Apps view is explicitly not the same number as the total, and it says so."}},{"@type":"Question","name":"What does “unattributed” mean?","acceptedAnswer":{"@type":"Answer","text":"Some traffic has no process behind it: kernel, driver-level, or short-lived processes that exited before they could be named. It is shown as its own row rather than quietly spread across your apps."}},{"@type":"Question","name":"Do per-app numbers update live?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Per-app figures are Windows' daily aggregates. Live per-app attribution needs the elevated ETW collector on the roadmap. Live total speed is still sampled once a second."}},{"@type":"Question","name":"Do I need admin rights, or an installer?","acceptedAnswer":{"@type":"Answer","text":"No admin rights. The Rust build is a single .exe: run it from anywhere, or build it with cargo. Uninstall is quitting from the tray and removing the folder — nothing is written to the registry."}},{"@type":"Question","name":"Does it work on Windows 10 or a second monitor?","acceptedAnswer":{"@type":"Answer","text":"Windows 11 is the tested target. The readout is placed on the primary display only today; multi-monitor placement is a known gap, tracked in the README's status table."}}]},{"@type":"BreadcrumbList","@id":"https://data-monitor.avesh.tech/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Monitor","item":"https://data-monitor.avesh.tech"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container-page header-in">
+    <a href="/" aria-label="Data Monitor — home" class="wordmark">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg></span>
+      Data Monitor
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#architecture">Architecture</a><a href="#stack">Stack</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">☾</button>
+      <a class="ext" href="https://avesh.tech" target="_blank" rel="noreferrer">avesh.tech</a>
+      <a class="header-cta" href="#install">⌄ Install</a>
+      <button type="button" class="menu-btn" data-open-menu aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<aside class="mobile-sheet" id="mobileSheet" aria-label="Menu">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)">
+    <span class="wordmark"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg></span>Data Monitor</span>
+    <button type="button" data-close-menu aria-label="Close menu" style="background:none;border:0;font-size:20px;color:var(--fg);cursor:pointer">×</button>
+  </div>
+  <nav aria-label="Mobile" style="padding:16px 0">
+    <a href="#features" data-close-menu>Features</a><a href="#screenshots" data-close-menu>Screenshots</a><a href="#architecture" data-close-menu>Architecture</a><a href="#stack" data-close-menu>Stack</a><a href="#faq" data-close-menu>FAQ</a>
+  </nav>
+  <div style="margin:0 20px;border-top:1px solid var(--border)"></div>
+  <div style="padding:16px 20px;display:grid;gap:4px">
+    <a href="https://avesh.tech" target="_blank" rel="noreferrer" style="display:flex;justify-content:space-between;padding:12px 0;font-size:14px;color:var(--ink-body)">Portfolio <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/avesh-pathak" target="_blank" rel="noreferrer" style="display:flex;justify-content:space-between;padding:12px 0;font-size:14px;color:var(--ink-body)">LinkedIn <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="sheet-foot">
+    <a class="btn-primary" href="#install" data-close-menu>Install Data Monitor</a>
+    <p style="margin-top:12px;text-align:center;font-size:11px;color:var(--ink-faint)">Local-only · Windows 11 · No account</p>
+  </div>
+</aside>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero-field" id="top" aria-labelledby="hero-title">
+    <div class="hero-in">
+      <h1 id="hero-title" class="rise font-display" style="animation-delay:70ms">See where your data goes.<span class="l2">Right in the taskbar.</span></h1>
+      <p class="hero-sub rise" style="animation-delay:140ms">Live network speed pinned to Windows 11. Click for per-app data usage, daily history, and month-end forecast — 100% local, zero telemetry.</p>
+      <div class="hero-ctas rise" style="animation-delay:210ms">
+        <a class="cta cta-solid" href="#install">↓ Download .exe</a>
+        <a class="cta cta-ghost" href="#showcase">Explore features ↓</a>
+      </div>
+      <div class="hero-shot rise" style="animation-delay:280ms">
+        <div class="inner">
+          <img class="theme-light-only" src="/screenshots/dashboard-light.png" alt="Data Monitor dashboard in light mode showing 30-day usage, daily bars, per-app data and an hourly heatmap." width="1450" height="998" fetchpriority="high">
+          <img class="theme-dark-only" src="/screenshots/dashboard-dark.png" alt="Data Monitor dashboard in dark mode showing 30-day total usage, a daily usage chart, apps ranked by bytes and a weekday by hour heatmap." width="1450" height="998" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS RIBBON -->
+  <section class="specs" aria-label="System specifications">
+    <div class="container-page"><dl>
+      <div class="spec"><dt>Runs on</dt><dd>Windows 11</dd></div>
+      <div class="spec"><dt>Runtime</dt><dd>Rust + WebView2</dd></div>
+      <div class="spec"><dt>Sampling</dt><dd>1 Hz</dd></div>
+      <div class="spec"><dt>History</dt><dd>58 days</dd></div>
+      <div class="spec"><dt>Network calls</dt><dd>Zero</dd></div>
+    </dl></div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="section" aria-label="Product showcase">
+    <div class="container-page" data-tabs>
+      <div id="showcase" style="position:relative"><div id="screenshots" style="position:absolute;top:-96px"></div><div id="features" style="position:absolute;top:-96px"></div><div id="what" style="position:absolute;top:-96px"></div></div>
+      <div class="showcase-head">
+        <div>
+          <h2 class="h2 font-display">Three surfaces.<br>The complete picture.</h2>
+          <p class="lede">Live speed in your taskbar, quick glance on hover, and full analytics when you need the whole story.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Views">
+          <button type="button" role="tab" data-tab="dashboard" aria-selected="true">Analytics Dashboard</button>
+          <button type="button" role="tab" data-tab="taskbar" aria-selected="false">Taskbar Readout</button>
+          <button type="button" role="tab" data-tab="popover" aria-selected="false">Hover Summary</button>
+        </div>
+      </div>
+
+      <div data-panel="dashboard" class="showcase-card">
+        <div class="showcase-media">
+          <img class="theme-light-only" src="/screenshots/dashboard-light.png" alt="Data Monitor dashboard in light mode showing 30-day usage, daily bars, and per-app ranking." width="1450" height="998">
+          <img class="theme-dark-only" src="/screenshots/dashboard-dark.png" alt="Data Monitor dashboard in dark mode showing 30-day total usage and hourly pattern heatmap." width="1450" height="998">
+        </div>
+        <div>
+          <h3 class="font-display" style="font-size:22px;font-weight:500;color:var(--ink)">Deep history, per-app breakdown, and forecast.</h3>
+          <p style="margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink-muted)">Press Ctrl+Alt+D or click the taskbar readout to open the full dashboard. Inspect exactly where your gigabytes went across the last 30 to 58 days.</p>
+          <div class="bullets">
+            <div class="bullet"><span class="ic">⧉</span><div><h4>Per-app accounting</h4><p>Every app ranked by bytes with custom friendly aliases and 1-click row hiding.</p></div></div>
+            <div class="bullet"><span class="ic">▦</span><div><h4>Weekday × Hour heatmap</h4><p>Spot habitual download times and heavy evening usage at a single glance.</p></div></div>
+            <div class="bullet"><span class="ic">↗</span><div><h4>Month-end forecast &amp; cap</h4><p>Project where your month lands before it ends, with an optional calm quota indicator.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="taskbar" class="showcase-card" hidden>
+        <div class="showcase-media center">
+          <img src="/screenshots/taskbar-readout-cropped.png" alt="Windows 11 taskbar showing live 28.8 Kbps download and 8.4 Kbps upload speed." width="920" height="75" style="border-radius:9px;border:1px solid var(--border);box-shadow:0 16px 40px rgba(0,0,0,.18)">
+          <p class="caption">210 × 34 DIP · Native DPI scaling · Pinned next to clock</p>
+        </div>
+        <div>
+          <h3 class="font-display" style="font-size:22px;font-weight:500;color:var(--ink)">Live speed, always in your line of sight.</h3>
+          <p style="margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink-muted)">A 210 × 34 DIP widget embedded right next to the Windows 11 system clock. Instant visual feedback whenever a download starts or your connection stalls.</p>
+          <div class="bullets">
+            <div class="bullet"><span class="ic">⌖</span><div><h4>Pinned into Windows 11</h4><p>Sits seamlessly alongside your system tray and hides automatically in fullscreen apps.</p></div></div>
+            <div class="bullet"><span class="ic">⇅</span><div><h4>Smart adaptive units</h4><p>Scales dynamically from B/s to Kbps, Mbps, and Gbps without flickering or shifting layout.</p></div></div>
+            <div class="bullet"><span class="ic">◷</span><div><h4>1 Hz native sampling</h4><p>Reads Windows adapter counters every second with virtually zero CPU footprint (&lt;0.5%).</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="popover" class="showcase-card" hidden>
+        <div class="showcase-media center">
+          <img class="theme-light-only" src="/screenshots/popover-light.png" alt="Data Monitor hover summary in light mode showing today's usage and top apps." width="760" height="524" style="width:340px;max-width:100%">
+          <img class="theme-dark-only" src="/screenshots/popover-dark.png" alt="Data Monitor hover summary in dark mode showing today's usage and top apps." width="760" height="524" style="width:340px;max-width:100%">
+          <img src="/screenshots/taskbar-readout-cropped.png" alt="Windows 11 taskbar showing Data Monitor readout" width="920" height="75" style="width:100%;max-width:480px;border-radius:8px;border:1px solid var(--border);opacity:.9">
+        </div>
+        <div>
+          <h3 class="font-display" style="font-size:22px;font-weight:500;color:var(--ink)">Today's numbers without opening a window.</h3>
+          <p style="margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink-muted)">Hover over the taskbar readout to peek at your current day total, download/upload split, and the top three apps consuming your bandwidth.</p>
+          <div class="bullets">
+            <div class="bullet"><span class="ic">◎</span><div><h4>Zero-click convenience</h4><p>Glance at your bandwidth usage anytime without interrupting your active workflow.</p></div></div>
+            <div class="bullet"><span class="ic">▤</span><div><h4>Top 3 bandwidth hogs</h4><p>Immediately spot if a browser tab, game update, or background sync is eating your data.</p></div></div>
+            <div class="bullet"><span class="ic">✦</span><div><h4>Vanishes on mouseout</h4><p>Lightweight overlay that never steals focus or creates an icon in your Alt+Tab switcher.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY & ARCHITECTURE -->
+  <section class="section alt" aria-label="Privacy and architecture">
+    <div class="container-page">
+      <div id="privacy" style="position:relative"><div id="architecture" style="position:absolute;top:-96px"></div></div>
+      <div class="privacy-grid">
+        <div class="reveal">
+          <span class="badge-local">🛈 100% Local · Zero Telemetry</span>
+          <h2 class="h2 font-display" style="margin-top:16px">Your data never leaves your computer.</h2>
+          <p class="lede">Data Monitor is local-only by architecture. There is no account to create, no sync server to trust, and no analytics SDK installed. It reads what Windows already measures.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric reveal"><div><div class="v font-display">0</div><h3>Network calls</h3></div><p>Zero external traffic. No telemetry, no crash reporter, no cloud sync, no tracking.</p></div>
+          <div class="metric reveal" style="--reveal-delay:70ms"><div><div class="v font-display">1</div><h3>Settings file</h3></div><p>Writes solely to %APPDATA%\taskbar-data-monitor\settings.json. No registry modifications.</p></div>
+          <div class="metric reveal" style="--reveal-delay:140ms"><div><div class="v font-display">&lt;0.5%</div><h3>CPU usage</h3></div><p>Extremely lightweight 1 Hz sampling via native OS counters with automatic pause on fullscreen.</p></div>
+        </div>
+      </div>
+      <details class="tech-box reveal">
+        <summary>
+          <span><strong style="font-size:14px;color:var(--ink)">Technical Architecture &amp; Win32 Integration</strong><br><span style="font-size:12px;color:var(--ink-muted)">How Rust, WinRT, and native Windows APIs coordinate under the hood.</span></span>
+          <span aria-hidden="true" style="color:var(--ink-muted)">▾</span>
+        </summary>
+        <div class="tech-steps">
+          <div class="tech-step"><h4>1. Sampling live adapter speed</h4><p>Queries IP Helper interface counters once every second. Computes the delta across 1000ms intervals.</p><code>GetIfTable2 → InOctets / OutOctets</code></div>
+          <div class="tech-step"><h4>2. Querying historical usage</h4><p>Reads Windows' built-in usage store behind Settings → Data usage for per-app totals.</p><code>[Windows.Networking.Connectivity.NetworkInformation]</code></div>
+          <div class="tech-step"><h4>3. Taskbar embedding</h4><p>Inspects Shell_TrayWnd to pin the frameless 210 × 34 DIP window directly next to the system clock.</p><code>FindWindowExW(Shell_TrayWnd, …, TrayNotifyWnd)</code></div>
+        </div>
+        <p style="margin-top:16px;font-size:11px;color:var(--ink-muted)">Stack: Rust · tao/wry (WebView2) · IP Helper · WinRT · tray-icon/muda &nbsp;·&nbsp; <a href="https://github.com/avesh-pathak/datamonitor" target="_blank" rel="noreferrer" style="color:var(--brand)">Inspect source on GitHub →</a></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section" id="stack" aria-label="Tech stack">
+    <div class="container-page">
+      <div style="max-width:640px">
+        <h2 class="h2 font-display">Small surface. Nothing hidden.</h2>
+        <p class="lede">The app is deliberately lightweight: Rust, the system WebView2, IP Helper, and WinRT. No external telemetry, no background daemons, no bundled Chromium.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-card reveal"><span class="glyph">🦀</span><div><h3>Rust</h3><span class="stack-tag">main process</span><p>Window lifecycle, geometry, theme and the sampler — one native binary.</p></div></div>
+        <div class="stack-card reveal" style="--reveal-delay:45ms"><span class="glyph">🌐</span><div><h3>WebView2 (wry/tao)</h3><span class="stack-tag">surfaces</span><p>Widget, dashboard and popover render in the system Edge WebView2 — no bundled browser.</p></div></div>
+        <div class="stack-card reveal" style="--reveal-delay:90ms"><span class="glyph">⚡</span><div><h3>IP Helper · GetIfTable2</h3><span class="stack-tag">sampler</span><p>Adapter octet counters once a second, replacing the old PowerShell sampler.</p></div></div>
+        <div class="stack-card reveal" style="--reveal-delay:135ms"><span class="glyph">▦</span><div><h3>Windows 11 · WinRT</h3><span class="stack-tag">history</span><p>The same usage store behind Settings → Data usage, queried natively.</p></div></div>
+        <div class="stack-card reveal" style="--reveal-delay:180ms"><span class="glyph">⌖</span><div><h3>windows crate</h3><span class="stack-tag">native</span><p>Win32 calls for Shell_TrayWnd geometry and fullscreen state.</p></div></div>
+        <div class="stack-card reveal" style="--reveal-delay:225ms"><span class="glyph">✎</span><div><h3>HTML · CSS · JS</h3><span class="stack-tag">renderers</span><p>Three surfaces behind one bridge shim. The widget stays tiny.</p></div></div>
+      </div>
+      <div class="page-card reveal">
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <span style="display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--primary);color:var(--primary-fg)">⌨</span>
+          <div><p style="font-size:13px;font-weight:500;color:var(--ink)">The page you're reading</p>
+          <p style="margin-top:2px;max-width:330px;font-size:12px;line-height:1.6;color:var(--ink-muted)">The same design system, served by a dependency-free Rust static server. Server-rendered HTML, no client-side data.</p></div>
+        </div>
+        <div class="items">
+          <span>🦀 Rust (std-only HTTP)</span><span>HTML</span><span>CSS</span><span>Vanilla JS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="section" id="install" style="border-top:1px solid var(--border);background:color-mix(in srgb,var(--muted-bg) 30%,transparent)" aria-label="Installation">
+    <div class="container-page" data-tabs>
+      <div class="install-grid">
+        <div>
+          <h2 class="h2 font-display">Install in one click or three commands.</h2>
+          <p class="lede" style="max-width:420px">Download the standalone Windows 11 executable or run directly from the open-source repository. Zero cloud accounts, zero telemetry, no admin rights required.</p>
+          <div class="pills">
+            <span>✓ Windows 11</span><span>✓ Rust 1.88+ (source builds)</span><span>✓ PowerShell 5.1 not required</span><span>✓ Any active adapter</span>
+          </div>
+          <div class="notice"><span aria-hidden="true">🔒</span><p><strong>No admin. No service.</strong> The only file written outside the folder is <code>%APPDATA%\taskbar-data-monitor\settings.json</code>.</p></div>
+        </div>
+        <div>
+          <div class="install-tabs">
+            <div class="seg" role="tablist" aria-label="Install mode">
+              <button type="button" role="tab" data-tab="exe" aria-selected="true">Download .exe</button>
+              <button type="button" role="tab" data-tab="source" aria-selected="false">Run from Source</button>
+            </div>
+            <a href="/INSTALL.txt" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:500;color:var(--brand)">▤ INSTALL.txt</a>
+          </div>
+
+          <div data-panel="exe" class="exe-card">
+            <div class="exe-head">
+              <div>
+                <span class="exe-badge">Windows 11 · 64-bit <span aria-hidden="true">•</span> v0.1.0</span>
+                <h3 style="margin-top:12px;font-size:19px;font-weight:600;color:var(--ink)">Data-Monitor-Setup.exe</h3>
+                <p style="margin-top:4px;max-width:360px;font-size:13px;line-height:1.65;color:var(--ink-muted)">Official Windows installer with automatic taskbar integration, tray controls, and optional startup shortcut.</p>
+              </div>
+              <div class="exe-actions">
+                <a class="btn-dl" href="https://github.com/avesh-pathak/datamonitor/releases/latest/download/Data-Monitor-Setup.exe">↓ Download Installer (.exe)</a>
+                <a class="btn-ghost" href="/INSTALL.txt" download="INSTALL.txt">▤ Download Guide (.txt)</a>
+              </div>
+            </div>
+            <div class="exe-foot">
+              <span>● Self-contained · No admin required</span>
+              <a href="https://github.com/avesh-pathak/datamonitor/releases/latest/download/Data-Monitor-Portable.exe" style="color:var(--ink-body)">Portable version (.exe)</a>
+              <a href="https://github.com/avesh-pathak/datamonitor/releases" target="_blank" rel="noreferrer" style="margin-left:auto;color:var(--brand)">GitHub Releases ↗</a>
+            </div>
+          </div>
+
+          <div data-panel="source" hidden class="term">
+            <div class="term-head">
+              <span class="term-dots" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+              <span class="font-mono" style="font-size:10px;color:rgba(255,255,255,.3)">PowerShell</span>
+              <button type="button" class="copy-btn" id="copyCmd" aria-label="Copy install commands" data-copy-text="git clone https://github.com/avesh-pathak/datamonitor.git&#10;cd datamonitor/rust&#10;cargo build --release&#10;.\target\release\data-monitor.exe"><span data-copy-label>Copy</span></button>
+            </div>
+            <pre><code><span class="ln">1</span><span class="ps">$ </span>git clone https://github.com/avesh-pathak/datamonitor.git
+<span class="ln">2</span><span class="ps">$ </span>cd datamonitor/rust
+<span class="ln">3</span><span class="ps">$ </span>cargo build --release
+<span class="ln">4</span><span class="ps">$ </span>.\target\release\data-monitor.exe</code></pre>
+            <div class="term-foot"><span>● readout appears immediately</span><span>Windows 11 · no admin</span><span style="margin-left:auto">v0.1</span></div>
+          </div>
+
+          <p style="margin-top:12px;font-size:11px;line-height:1.6;color:var(--ink-faint)">Looking for offline documentation? Read the plain-text guide at <a href="/INSTALL.txt" target="_blank" rel="noopener noreferrer" class="font-mono" style="color:var(--brand)">INSTALL.txt</a>.</p>
+        </div>
+      </div>
+      <div class="steps3">
+        <div class="step3"><span class="n">01</span><div><h3>1-Click Installer</h3><p>Run Data-Monitor-Setup.exe to start immediately. Portable .exe and source builds are also supported.</p></div></div>
+        <div class="step3"><span class="n">02</span><div><h3>Start at login</h3><p>Enabled during setup or by placing a shortcut in shell:startup. Full instructions in INSTALL.txt.</p></div></div>
+        <div class="step3"><span class="n">03</span><div><h3>Uninstall cleanly</h3><p>Quit from the tray and uninstall from Settings. Zero registry pollution, zero background services.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:color-mix(in srgb,var(--muted-bg) 40%,transparent);border-top:1px solid var(--border)" aria-label="Frequently asked questions">
+    <div class="container-page faq-grid">
+      <div style="position:sticky;top:112px">
+        <div class="reveal">
+          <h2 class="h2 font-display">Frequently asked questions.</h2>
+          <p class="lede" style="max-width:330px">Direct answers on architecture, privacy, system overhead, and supported platforms.</p>
+        </div>
+        <div class="faq-side-card reveal" style="--reveal-delay:80ms">
+          <span style="display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--brand-50);color:var(--brand);flex:0 0 auto">?</span>
+          <div>
+            <h3>Why an overlay, not a widget?</h3>
+            <p>The XAML-island measurement is explained under the hood.</p>
+            <a class="go" href="#architecture">Read the architecture ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="faq-card reveal" style="--reveal-delay:100ms">
+        <details open><summary>Is anything sent off my machine?</summary><div class="a">No. Data Monitor makes no network calls of any kind: no account, no sync, no analytics and no crash reporting. It reads adapter counters and Windows' own usage store, and writes one settings file under %APPDATA%\taskbar-data-monitor.</div></details>
+        <details><summary>The readout isn't visible. What happened?</summary><div class="a">Your taskbar is probably auto-hiding, or a fullscreen app owns the display. The widget deliberately hides with the bar rather than floating over your work. Move the mouse to the bottom edge, or leave the fullscreen app, and it comes back.</div></details>
+        <details><summary>Why don't the numbers match Settings → Data usage exactly?</summary><div class="a">They measure different layers. The dashboard total comes from the adapter's byte counter; Settings shows Windows' own estimate. Agreement within a few percent is expected. The Apps view is explicitly not the same number as the total, and it says so.</div></details>
+        <details><summary>What does “unattributed” mean?</summary><div class="a">Some traffic has no process behind it: kernel, driver-level, or short-lived processes that exited before they could be named. It is shown as its own row rather than quietly spread across your apps.</div></details>
+        <details><summary>Do per-app numbers update live?</summary><div class="a">Not yet. Per-app figures are Windows' daily aggregates. Live per-app attribution needs the elevated ETW collector on the roadmap. Live total speed is still sampled once a second.</div></details>
+        <details><summary>Do I need admin rights, or an installer?</summary><div class="a">No admin rights. The Rust build is a single .exe: run it from anywhere, or build it with cargo. Uninstall is quitting from the tray and removing the folder — nothing is written to the registry.</div></details>
+        <details><summary>Does it work on Windows 10 or a second monitor?</summary><div class="a">Windows 11 is the tested target. The readout is placed on the primary display only today; multi-monitor placement is a known gap, tracked in the README's status table.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section" style="padding-block:64px 96px" aria-label="Get Data Monitor">
+    <div class="container-page">
+      <div class="cta-card">
+        <div class="inner reveal">
+          <span class="cta-pill">✦ Windows 11 · Local Only</span>
+          <h2 class="font-display">Stop guessing where the data went.</h2>
+          <p>A live speedometer in your taskbar. An on-demand dashboard when you need answers. Nothing ever leaves your machine.</p>
+          <div class="hero-ctas">
+            <a class="cta" href="#install" style="background:#fff;color:#171717">↓ Download .exe</a>
+            <a class="cta cta-ghost" href="/INSTALL.txt" target="_blank" rel="noopener noreferrer">▤ Setup Guide (.txt)</a>
+            <a class="cta cta-ghost" href="https://github.com/avesh-pathak/datamonitor" target="_blank" rel="noreferrer">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <h2 class="sr-only">Site footer</h2>
+  <div class="container-page">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" aria-label="Data Monitor — back to top" class="wordmark" style="color:var(--ink)">
+          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg></span>
+          Data Monitor
+        </a>
+        <p>A local-only network monitor for Windows 11. Live speed in the taskbar, and a dashboard that answers where today's data went.</p>
+        <span class="footer-badge">● No account · no telemetry</span>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div><h3>Product</h3><ul><li><a href="#what">Overview</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#stack">Stack</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div><h3>Project</h3><ul><li><a href="#what">Overview</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#install">Install</a></li></ul></div>
+        <div><h3>Connect</h3><ul><li><a href="https://github.com/avesh-pathak/datamonitor" target="_blank" rel="noreferrer">GitHub ↗</a></li><li><a href="https://www.linkedin.com/in/avesh-pathak" target="_blank" rel="noreferrer">LinkedIn ↗</a></li><li><a href="https://avesh.tech" target="_blank" rel="noreferrer">avesh.tech ↗</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="footer-mid">
+      <div class="footer-pills">
+        <span>● Real captures · Windows 11</span>
+        <span>1 Hz sampling · 58-day history · 0 network calls</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a href="https://github.com/avesh-pathak/datamonitor" target="_blank" rel="noreferrer" aria-label="Data Monitor on GitHub" style="display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--ink-body);font-size:13px;font-weight:600">GH</a>
+        <a href="https://www.linkedin.com/in/avesh-pathak" target="_blank" rel="noreferrer" aria-label="Avesh Pathak on LinkedIn" style="display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--ink-body);font-size:13px;font-weight:600">in</a>
+        <a href="https://avesh.tech" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--card);padding-inline:14px;font-size:12px;font-weight:600;color:var(--ink-body)">avesh.tech</a>
+      </div>
+    </div>
+  </div>
+  <div class="container-page" aria-hidden="true"><div class="footer-giant">Data Monitor</div></div>
+  <div class="container-page footer-bottom">
+    <span>© 2026 Data Monitor. A local-only network monitor for Windows 11.</span>
+    <span>Built by <a href="https://www.linkedin.com/in/avesh-pathak" target="_blank" rel="noreferrer">Avesh Pathak</a> · <a href="https://avesh.tech" target="_blank" rel="noreferrer">avesh.tech</a></span>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

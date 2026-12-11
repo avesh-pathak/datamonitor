@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://data-monitor.avesh.tech/sitemap.xml
+Host: https://data-monitor.avesh.tech

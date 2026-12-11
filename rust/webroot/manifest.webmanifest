@@ -1,0 +1,16 @@
+{
+  "name": "Data Monitor — Windows 11 network monitor",
+  "short_name": "Data Monitor",
+  "description": "A local-only Windows 11 network monitor. Live speed in your taskbar, plus per-app data usage, daily history and a monthly forecast. No account, no telemetry.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2888ed",
+  "lang": "en",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
