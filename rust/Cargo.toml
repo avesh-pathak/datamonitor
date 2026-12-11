@@ -1,0 +1,59 @@
+[package]
+name = "data-monitor"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Data Monitor — local-only Windows 11 taskbar network speed and data usage monitor (Rust rewrite)"
+license = "MIT"
+authors = ["Avesh Pathak <avesh.tech>"]
+
+[lib]
+name = "data_monitor"
+path = "src/lib.rs"
+
+[[bin]]
+name = "data-monitor"
+path = "src/main.rs"
+
+[[bin]]
+name = "data-monitor-web"
+path = "src/bin/data-monitor-web.rs"
+
+[dependencies]
+tao = "0.34"
+wry = { version = "0.53", features = ["transparent"] }
+tray-icon = "0.20"
+global-hotkey = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-future = "0.2"
+windows-collections = "0.2"
+windows = { version = "0.61", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Networking_Connectivity",
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Shell_Common",
+    "Win32_System_Registry",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
