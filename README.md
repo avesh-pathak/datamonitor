@@ -214,6 +214,41 @@ under `.scratch/`, which are not published to the repository.
 
 ---
 
+## Rust rewrite
+
+Everything in this repo has a Rust counterpart in [`rust/`](rust):
+
+```powershell
+cd rust
+cargo build --release
+.\target\release\data-monitor.exe        # tray app (taskbar widget, dashboard, popover)
+.\target\release\data-monitor-web.exe    # landing page on http://localhost:3000
+```
+
+One native binary (~2 MB, system WebView2 instead of a bundled Chromium):
+IP Helper sampling instead of the PowerShell sampler, direct WinRT usage
+queries instead of `usage.ps1`, and the same `settings.json`. The landing
+page is served by a dependency-free Rust static server. Headless CLI
+equivalents of the old scripts (`sample`, `usage`, `app-days`, `smoke`)
+are built in — see [`rust/README.md`](rust/README.md).
+
+Measured against the packaged Electron build on the development machine
+(Windows 11, i5-13420H, 16 GB): ~58× smaller binary, ~1.8× less idle
+private memory, ~3× less idle CPU, same CPU at peak traffic with ~110 MB
+less RAM held, and identical usage numbers (historical days
+byte-identical). Full methodology and tables: [`docs/RUST-BENCHMARK.md`](docs/RUST-BENCHMARK.md).
+
+Startup: the app's own code is ready in ~50 ms; the remaining ~0.7 s is
+WebView2 environment creation. So a second launch exits in ~20 ms and
+opens the running instance's dashboard in ~0.2 s, and
+`data-monitor autostart on` (or tray → *Start at login*) writes a
+Startup-folder shortcut — the cold start then happens once, at login.
+The heavy usage query no longer runs at launch; the widget's first live
+numbers appear ~0.3 s after the webview is ready.
+The Electron/Next.js sources remain in `app/` and `web/` as the baseline.
+
+---
+
 ## Development
 
 ```text
